@@ -1,0 +1,407 @@
+<title>우리집 양성화 신청</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: single column "drawing sheet" — each step is a sheet with a title block (표제란); red pencil marks the unauthorized part */
+:root{
+  --paper:#F7F6F2; --sheet:#FFFFFF; --ink:#22211F; --ink2:#5E5B55; --line:#D9D6CE;
+  --gold:#A8833F; --gold-bg:#F3ECDD; --red:#C23B22; --red-bg:#FBEAE6; --ok:#2F7A4D; --ok-bg:#E6F2EA; --warn:#A86A12; --warn-bg:#FBF1DE;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1A1917; --sheet:#22211E; --ink:#F1EEE7; --ink2:#ABA699; --line:#3A3833;
+  --gold:#D2AE6A; --gold-bg:#2E281D; --red:#EE7A62; --red-bg:#3A221D; --ok:#7CC79A; --ok-bg:#1D2E23; --warn:#E8B45C; --warn-bg:#33291A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1A1917; --sheet:#22211E; --ink:#F1EEE7; --ink2:#ABA699; --line:#3A3833;
+  --gold:#D2AE6A; --gold-bg:#2E281D; --red:#EE7A62; --red-bg:#3A221D; --ok:#7CC79A; --ok-bg:#1D2E23; --warn:#E8B45C; --warn-bg:#33291A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;word-break:keep-all;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
+.brand b{color:var(--ink)}
+h1{font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--ink2);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--sheet);font-variant-numeric:tabular-nums}
+.fact b{color:var(--gold)}
+nav.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding-block:10px;z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.steps button{font:inherit;font-size:13px;font-weight:700;border:0;border-top:3px solid var(--line);background:none;color:var(--ink2);text-align:left;padding:8px 2px 0;cursor:pointer}
+nav.steps button[aria-current="step"]{border-color:var(--gold);color:var(--ink)}
+nav.steps button.done{border-color:var(--ink2)}
+nav.steps span{font-family:var(--mono);font-size:11px;display:block;letter-spacing:.08em}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column}
+.sheet-body{padding:24px;display:flex;flex-direction:column;gap:22px}
+.tblock{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--ink2);letter-spacing:.06em}
+.tblock div{padding:8px 14px}.tblock div+div{border-left:1px solid var(--line)}
+h2{font-size:22px;margin:0;font-weight:800}
+.q{display:flex;flex-direction:column;gap:10px;border:0;padding:0;margin:0;min-width:0}
+.q legend,.q>label.lbl{font-weight:700;font-size:16px;padding:0;margin-bottom:2px}
+.hint{font-size:13px;color:var(--ink2);margin:-4px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:block;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;font-weight:500;background:var(--sheet);height:100%}
+.opt span small{display:block;font-size:12px;color:var(--ink2);font-weight:400;margin-top:2px}
+.opt input:checked+span{border-color:var(--gold);background:var(--gold-bg)}
+.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.opt.redmark input:checked+span{border-color:var(--red);background:var(--red-bg)}
+input[type=text],input[type=tel],input[type=number],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.unit{display:flex;align-items:center;gap:10px}.unit input{max-width:200px;font-variant-numeric:tabular-nums}
+.unit em{font-style:normal;font-family:var(--mono);color:var(--ink2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.verdict{border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.verdict h3{margin:0;font-size:20px}
+.verdict p{margin:0;font-size:15px}
+.verdict ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.v-ok{background:var(--ok-bg);color:var(--ink)}.v-ok h3{color:var(--ok)}
+.v-warn{background:var(--warn-bg)}.v-warn h3{color:var(--warn)}
+.v-no{background:var(--red-bg)}.v-no h3{color:var(--red)}
+.v-idle{background:var(--paper);border:1px dashed var(--line);color:var(--ink2)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:16px;border-radius:8px;padding:13px 20px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--sheet)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.drop{border:1.5px dashed var(--line);border-radius:8px;padding:18px;display:flex;gap:16px;align-items:center;cursor:pointer;background:var(--paper)}
+.drop img{width:88px;height:88px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.drop .ph{width:88px;height:88px;flex:0 0 88px;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.err{color:var(--red);font-size:13px;margin:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2)}
+.consent input{margin-top:5px;width:18px;height:18px;flex:0 0 18px}
+.cardout{display:flex;flex-direction:column;gap:14px}
+.cardout canvas{width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+pre.sum{white-space:pre-wrap;font-family:var(--sans);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0;user-select:all}
+.contact{display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--gold);padding:4px 0 4px 14px}
+.contact b{font-size:18px}
+.status{font-size:14px;color:var(--ink2);margin:0}
+.office{display:flex;flex-direction:column;gap:12px}
+.office table{width:100%;border-collapse:collapse;font-size:14px}
+.office th,.office td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.office th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);font-weight:600}
+.tbl{overflow-x:auto}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
+footer{font-size:12px;color:var(--ink2);line-height:1.6}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:in .25s ease-out}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="brand"><b>DIO PRESENT</b> Architects · 디오프레즌트 건축사사무소</div>
+  <h1>도면 한 장으로 확인하는<br><em>우리집 양성화</em></h1>
+  <p class="sub">2026년 12월 17일부터 1년 6개월 동안, 사용승인 없이 지은 소규모 주택을 신고해 양성화할 수 있습니다. 3단계로 대상 여부를 확인하고 상담을 신청하세요.</p>
+  <div class="facts">
+    <span class="fact">완공 <b>2023.12.31</b> 이전</span>
+    <span class="fact">단독 <b>165㎡</b> (조례 330㎡)</span>
+    <span class="fact">다가구 <b>660㎡</b></span>
+    <span class="fact">다세대 세대당 <b>85㎡</b></span>
+  </div>
+</header>
+
+<nav class="steps" aria-label="진행 단계">
+  <button type="button" data-go="1"><span>STEP 01</span>대상 확인</button>
+  <button type="button" data-go="2"><span>STEP 02</span>신청서 작성</button>
+  <button type="button" data-go="3"><span>STEP 03</span>신청 카드</button>
+</nav>
+
+<!-- STEP 1 -->
+<section class="sheet" id="s1">
+ <div class="sheet-body">
+  <h2>우리 집이 대상인지 확인하기</h2>
+  <fieldset class="q"><legend>건물 용도</legend>
+   <div class="opts" id="use">
+    <label class="opt"><input type="radio" name="use" id="use-d" value="단독주택"><span>단독주택<small>연면적 기준</small></span></label>
+    <label class="opt"><input type="radio" name="use" id="use-g" value="다가구주택"><span>다가구주택<small>연면적 기준</small></span></label>
+    <label class="opt"><input type="radio" name="use" id="use-s" value="다세대주택"><span>다세대주택<small>세대당 전용면적</small></span></label>
+    <label class="opt"><input type="radio" name="use" id="use-x" value="기타"><span>상가·공장 등<small>주거용 아님</small></span></label>
+   </div>
+  </fieldset>
+  <fieldset class="q"><legend>건물이 다 지어진 시기</legend>
+   <div class="opts">
+    <label class="opt"><input type="radio" name="done" id="done-y" value="이전"><span>2023년 12월 31일 이전</span></label>
+    <label class="opt"><input type="radio" name="done" id="done-n" value="이후"><span>2024년 이후</span></label>
+    <label class="opt"><input type="radio" name="done" id="done-u" value="모름"><span>잘 모르겠어요</span></label>
+   </div>
+  </fieldset>
+  <div class="q"><label class="lbl" for="area" id="area-lbl">연면적</label>
+   <p class="hint" id="area-hint">건축물대장이나 등기부의 면적에 무단 증축 부분을 더한 대략의 값이면 됩니다.</p>
+   <div class="unit"><input type="number" id="area" inputmode="decimal" min="0" step="0.1" placeholder="예: 142"><em>㎡</em></div>
+  </div>
+  <fieldset class="q"><legend>해당하는 내용 <small style="font-weight:400;color:var(--ink2)">(여러 개 선택)</small></legend>
+   <div class="opts">
+    <label class="opt redmark"><input type="checkbox" name="vio" id="vio-1" value="무단 증축"><span>허가 없이 증축</span></label>
+    <label class="opt redmark"><input type="checkbox" name="vio" id="vio-2" value="무단 대수선"><span>허가 없이 대수선</span></label>
+    <label class="opt redmark"><input type="checkbox" name="vio" id="vio-3" value="무단 용도변경"><span>허가 없이 용도변경</span></label>
+    <label class="opt redmark"><input type="checkbox" name="vio" id="vio-4" value="사용승인 미취득"><span>사용승인 없이 사용</span></label>
+   </div>
+  </fieldset>
+  <div class="verdict v-idle" id="verdict" aria-live="polite"><h3>위 항목을 선택하면 결과가 나옵니다</h3><p>입력한 내용은 이 화면에만 남고, 신청 전까지 어디에도 보내지지 않습니다.</p></div>
+  <div class="actions"><button class="btn" type="button" id="to2">신청서 작성하기</button></div>
+ </div>
+ <div class="tblock"><div>특정건축물정리법 · 대상 자가진단</div><div>SHEET 1/3</div></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="sheet" id="s2" hidden>
+ <div class="sheet-body">
+  <h2>상담 신청서</h2>
+  <div class="row2">
+   <div class="q"><label class="lbl" for="name">성함</label><input type="text" id="name" autocomplete="name" placeholder="홍길동"></div>
+   <div class="q"><label class="lbl" for="phone">연락처</label><input type="tel" id="phone" autocomplete="tel" placeholder="010-0000-0000"></div>
+  </div>
+  <div class="row2">
+   <div class="q"><label class="lbl" for="region">건물 소재지 (시·군·구)</label><input type="text" id="region" placeholder="예: 경기도 광주시"></div>
+   <div class="q"><label class="lbl" for="addr">상세 주소</label><input type="text" id="addr" placeholder="도로명 또는 지번"></div>
+  </div>
+  <div class="row2">
+   <div class="q"><label class="lbl" for="year">완공 연도 (대략)</label><input type="number" id="year" inputmode="numeric" placeholder="예: 2015"></div>
+   <div class="q"><label class="lbl" for="owner">신청인 구분</label>
+    <select id="owner"><option>건축주</option><option>소유자</option><option>가족·대리인</option></select></div>
+  </div>
+  <div class="q"><span class="lbl" style="font-weight:700">건물 사진 또는 도면 한 장</span>
+   <label class="drop" for="photo"><span class="ph" id="ph">PHOTO</span><span><b>사진 선택</b><br><span style="font-size:13px;color:var(--ink2)">건물 전경, 증축 부분, 손으로 그린 평면도 모두 괜찮습니다.</span></span></label>
+   <input type="file" id="photo" accept="image/*" hidden>
+  </div>
+  <div class="q"><label class="lbl" for="memo">궁금한 점</label><textarea id="memo" rows="3" placeholder="예: 옥상에 창고를 올렸는데 대상인가요?"></textarea></div>
+  <label class="consent"><input type="checkbox" id="agree"><span>상담을 위해 성함·연락처·주소를 디오프레즌트 건축사사무소에 제공하는 데 동의합니다. 상담 목적 외에는 쓰지 않습니다.</span></label>
+  <p class="err" id="err2" hidden></p>
+  <div class="actions"><button class="btn ghost" type="button" data-go="1">이전</button><button class="btn" type="button" id="to3">신청 카드 만들기</button></div>
+ </div>
+ <div class="tblock"><div>상담 신청서 · APPLICATION</div><div>SHEET 2/3</div></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="sheet" id="s3" hidden>
+ <div class="sheet-body">
+  <h2>신청 카드가 완성됐습니다</h2>
+  <p class="sub" style="margin-top:-12px">아래 카드 한 장에 신청 내용이 모두 담겨 있습니다. 저장해서 디오프레즌트로 보내 주세요.</p>
+  <div class="cardout">
+   <canvas id="card" width="1080" height="1350" aria-label="신청 카드 미리보기"></canvas>
+   <div class="actions">
+    <button class="btn" type="button" id="save" hidden>카드 이미지 저장</button>
+    <button class="btn ghost" type="button" id="copy">신청 내용 복사</button>
+   </div>
+   <p class="status" id="saveHint">휴대폰에서는 카드를 길게 눌러 사진으로 저장할 수 있습니다.</p>
+  </div>
+  <div class="contact">
+   <span style="font-size:13px;color:var(--ink2)">보내실 곳</span>
+   <b>인스타그램 @diopresent.official · DM</b>
+   <span id="phoneLine" hidden></span>
+   <span style="font-size:14px;color:var(--ink2)">카드 이미지나 복사한 내용을 DM으로 보내 주시면 확인 후 연락드립니다.</span>
+  </div>
+  <pre class="sum" id="sum"></pre>
+  <p class="status" id="dbStatus" hidden></p>
+  <div class="actions"><button class="btn ghost" type="button" data-go="2">신청서 고치기</button></div>
+ </div>
+ <div class="tblock"><div>신청 카드 · ONE SHEET</div><div>SHEET 3/3</div></div>
+</section>
+
+<!-- OFFICE (owner / editors only) -->
+<section class="sheet" id="office" hidden>
+ <div class="sheet-body office">
+  <h2>접수 목록 <small style="font-size:13px;color:var(--ink2);font-weight:500">사무소 전용</small></h2>
+  <p class="status" id="officeEmpty">아직 이 페이지에서 저장된 신청이 없습니다. 고객이 DM으로 보낸 신청 카드도 함께 확인하세요.</p>
+  <div class="tbl"><table hidden id="otable"><thead><tr><th>접수일</th><th>성함·연락처</th><th>소재지</th><th>용도·면적</th><th>판정</th></tr></thead><tbody id="obody"></tbody></table></div>
+ </div>
+ <div class="tblock"><div>OFFICE · 접수 관리</div><div>DIO PRESENT</div></div>
+</section>
+
+<footer>출처: 국토교통부 보도자료(2026.12.1) 「12월 17일부터 1년 6개월간 소규모 주거용건축물 양성화 시행」. 이 화면의 결과는 참고용 사전 진단이며, 최종 대상 여부는 시행령·지자체 조례와 지방건축위원회 심의로 정해집니다.</footer>
+</div>
+
+<script>
+const OFFICE_PHONE = ""; // 사무소 전화번호를 넣으면 3단계와 신청 카드에 표시됩니다
+const $ = s => document.querySelector(s);
+const val = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value || "";
+const vios = () => [...document.querySelectorAll('input[name="vio"]:checked')].map(i=>i.value);
+let step = 1, photoImg = null, verdictState = null;
+
+function judge(){
+  const use = val("use"), done = val("done"), area = parseFloat($("#area").value);
+  if(!use || !done || !(area>0)) return null;
+  const notes = []; let level = "ok";
+  const bump = l => { const o={ok:0,warn:1,no:2}; if(o[l]>o[level]) level=l; };
+  if(use==="기타"){ bump("no"); notes.push("이번 특별법은 주거용 건축물(단독·다가구·다세대)이 대상입니다."); }
+  if(done==="이후"){ bump("no"); notes.push("2023년 12월 31일 당시 사실상 완공된 건축물이 대상입니다."); }
+  if(done==="모름"){ bump("warn"); notes.push("완공 시점은 항공사진·건축물대장 등으로 확인할 수 있습니다."); }
+  if(use==="단독주택"){
+    if(area<=165) notes.push("연면적 165㎡ 이하 기준에 들어갑니다.");
+    else if(area<=330){ bump("warn"); notes.push("165㎡를 넘지만, 조례로 330㎡까지 완화한 지역이면 대상이 될 수 있습니다."); }
+    else { bump("no"); notes.push("연면적이 330㎡를 넘어 기준을 벗어납니다."); }
+  }
+  if(use==="다가구주택"){ if(area<=660) notes.push("연면적 660㎡ 이하 기준에 들어갑니다."); else { bump("no"); notes.push("연면적 660㎡ 기준을 넘습니다."); } }
+  if(use==="다세대주택"){ if(area<=85) notes.push("세대당 전용면적 85㎡ 이하 기준에 들어갑니다."); else { bump("no"); notes.push("세대당 전용면적 85㎡ 기준을 넘습니다."); } }
+  if(!vios().length){ bump("warn"); notes.push("어떤 부분이 허가·사용승인 없이 지어졌는지 함께 확인이 필요합니다."); }
+  const title = {ok:"대상일 가능성이 높습니다", warn:"추가 확인이 필요합니다", no:"현재 기준으로는 대상이 아닐 수 있습니다"}[level];
+  const short = {ok:"대상 가능성 높음", warn:"확인 필요", no:"대상 외 가능성"}[level];
+  return {level,title,short,notes};
+}
+function renderVerdict(){
+  const use = val("use");
+  $("#area-lbl").textContent = use==="다세대주택" ? "세대당 전용면적" : "연면적";
+  $("#area-hint").textContent = use==="다세대주택" ? "가장 넓은 세대의 전용면적을 입력하세요." : "건축물대장이나 등기부의 면적에 무단 증축 부분을 더한 대략의 값이면 됩니다.";
+  const v = judge(); verdictState = v; const box = $("#verdict"); box.replaceChildren();
+  const h = document.createElement("h3"), p = document.createElement("p");
+  if(!v){ box.className="verdict v-idle"; h.textContent="위 항목을 선택하면 결과가 나옵니다"; p.textContent="용도, 완공 시기, 면적을 입력해 주세요."; box.append(h,p); return; }
+  box.className = "verdict " + {ok:"v-ok",warn:"v-warn",no:"v-no"}[v.level];
+  h.textContent = v.title;
+  p.textContent = v.level==="no" ? "그래도 정확한 판단은 현황 확인 후 가능합니다. 상담을 신청해 보세요." : "아래 내용을 바탕으로 상담을 신청하시면 현황을 함께 확인해 드립니다.";
+  const ul = document.createElement("ul"); v.notes.forEach(n=>{const li=document.createElement("li"); li.textContent=n; ul.append(li);});
+  box.append(h,p,ul);
+}
+document.querySelectorAll("#s1 input").forEach(i=>i.addEventListener("input",renderVerdict));
+
+function go(n){
+  step = n; [1,2,3].forEach(k=>{ $("#s"+k).hidden = k!==n; });
+  document.querySelectorAll("nav.steps button").forEach(b=>{
+    const k=+b.dataset.go; b.toggleAttribute("aria-current", k===n); if(k===n) b.setAttribute("aria-current","step");
+    b.classList.toggle("done", k<n);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+  const k=+b.dataset.go; if(k===3 && !validate()) return; if(k===3) build(); go(k);
+}));
+$("#to2").addEventListener("click",()=>go(2));
+$("#to3").addEventListener("click",()=>{ if(!validate()) return; build(); go(3); });
+
+$("#photo").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{photoImg=im;
+    const t=document.createElement("img"); t.src=r.result; t.alt="선택한 사진"; $("#ph").replaceWith(t); t.id="ph"; }; im.src=r.result; };
+  r.readAsDataURL(f);
+});
+
+function validate(){
+  const e=$("#err2"); const miss=[];
+  if(!$("#name").value.trim()) miss.push("성함");
+  if(!$("#phone").value.trim()) miss.push("연락처");
+  if(!$("#region").value.trim()) miss.push("소재지");
+  if(miss.length){ e.textContent = miss.join(", ")+"을(를) 입력해 주세요."; e.hidden=false; go(2); return false; }
+  if(!$("#agree").checked){ e.textContent="개인정보 제공에 동의해야 신청할 수 있습니다."; e.hidden=false; go(2); return false; }
+  e.hidden=true; return true;
+}
+function data(){
+  return { name:$("#name").value.trim(), phone:$("#phone").value.trim(), region:$("#region").value.trim(), addr:$("#addr").value.trim(),
+    year:$("#year").value.trim(), owner:$("#owner").value, use:val("use")||"미선택", done:val("done")||"미선택",
+    area:$("#area").value.trim(), vios:vios(), memo:$("#memo").value.trim(), verdict:verdictState?verdictState.short:"미진단" };
+}
+function summary(d){
+  const areaLbl = d.use==="다세대주택"?"세대당 전용면적":"연면적";
+  return [
+    "[양성화 상담 신청]",
+    `성함: ${d.name} (${d.owner})`, `연락처: ${d.phone}`,
+    `소재지: ${d.region} ${d.addr}`.trim(),
+    `용도: ${d.use} / ${areaLbl}: ${d.area||"-"}㎡`,
+    `완공: ${d.done==="이전"?"2023.12.31 이전":d.done}${d.year?` (약 ${d.year}년)`:""}`,
+    `해당 내용: ${d.vios.join(", ")||"-"}`,
+    `사전 진단: ${d.verdict}`,
+    d.memo?`문의: ${d.memo}`:null
+  ].filter(Boolean).join("\n");
+}
+
+// canvas card — one sheet with a drawing title block
+function wrapText(ctx,text,x,y,maxW,lh,maxLines){
+  let line="",lines=0;
+  for(const ch of [...text]){ const t=line+ch; if(ctx.measureText(t).width>maxW && line){ ctx.fillText(line,x,y); y+=lh; line=ch; if(++lines>=maxLines-1){ break; } } else line=t; }
+  if(line){ if(lines>=maxLines-1 && ctx.measureText(line).width>maxW) line=line.slice(0,-2)+"…"; ctx.fillText(line,x,y); y+=lh; }
+  return y;
+}
+async function drawCard(d){
+  try{ await document.fonts.ready; }catch(e){}
+  const c=$("#card"), x=c.getContext("2d"), W=1080, H=1350;
+  const F=(w,s)=>`${w} ${s}px 'Noto Sans KR', sans-serif`, M=s=>`600 ${s}px 'IBM Plex Mono', monospace`;
+  x.fillStyle="#FFFFFF"; x.fillRect(0,0,W,H);
+  x.strokeStyle="#22211F"; x.lineWidth=3; x.strokeRect(40,40,W-80,H-80); x.lineWidth=1; x.strokeRect(52,52,W-104,H-104);
+  x.fillStyle="#5E5B55"; x.font=M(20); x.fillText("DIO PRESENT ARCHITECTS · 양성화 상담 신청",88,112);
+  x.fillStyle="#22211F"; x.font=F(900,56); x.fillText("우리집 양성화 신청",88,190);
+  const vc={ "대상 가능성 높음":"#2F7A4D","확인 필요":"#A86A12","대상 외 가능성":"#C23B22" }[d.verdict]||"#5E5B55";
+  x.font=F(700,26); const vw=x.measureText(d.verdict).width+40; x.strokeStyle=vc; x.lineWidth=3; x.beginPath(); x.roundRect(88,220,vw,48,24); x.stroke();
+  x.fillStyle=vc; x.fillText(d.verdict,108,254);
+  // photo frame
+  const px=88,py=300,pw=W-176,ph=430;
+  x.strokeStyle="#D9D6CE"; x.lineWidth=2; x.strokeRect(px,py,pw,ph);
+  if(photoImg){ const r=Math.max(pw/photoImg.width,ph/photoImg.height), iw=photoImg.width*r, ih=photoImg.height*r;
+    x.save(); x.beginPath(); x.rect(px,py,pw,ph); x.clip(); x.drawImage(photoImg,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih); x.restore(); }
+  else { x.setLineDash([10,8]); x.strokeStyle="#C23B22"; x.lineWidth=3;
+    x.beginPath(); x.moveTo(330,640); x.lineTo(330,470); x.lineTo(450,390); x.lineTo(570,470); x.lineTo(570,640); x.stroke(); x.setLineDash([]);
+    x.strokeStyle="#22211F"; x.lineWidth=2; x.beginPath(); x.moveTo(200,640); x.lineTo(880,640); x.stroke();
+    x.fillStyle="#C23B22"; x.font=F(500,22); x.fillText("사진·도면은 DM으로 함께 보내 주세요",570,690); }
+  // rows
+  const areaLbl = d.use==="다세대주택"?"세대당 전용":"연면적";
+  const rows=[["성함",`${d.name} (${d.owner})`],["연락처",d.phone],["소재지",`${d.region} ${d.addr}`.trim()],
+    ["용도·면적",`${d.use} · ${areaLbl} ${d.area||"-"}㎡`],["완공",(d.done==="이전"?"2023.12.31 이전":d.done)+(d.year?` (약 ${d.year}년)`:"")],
+    ["해당 내용",d.vios.join(", ")||"-"]];
+  let y=790; x.lineWidth=1; x.strokeStyle="#D9D6CE";
+  rows.forEach(([k,v])=>{ x.fillStyle="#5E5B55"; x.font=F(500,24); x.fillText(k,88,y); x.fillStyle="#22211F"; x.font=F(700,28);
+    wrapText(x,v,300,y,W-388,34,1); x.beginPath(); x.moveTo(88,y+22); x.lineTo(W-88,y+22); x.stroke(); y+=62; });
+  if(d.memo){ x.fillStyle="#5E5B55"; x.font=F(500,24); x.fillText("문의",88,y); x.fillStyle="#22211F"; x.font=F(500,24); wrapText(x,d.memo,300,y,W-388,32,2); }
+  // title block
+  const ty=H-170; x.strokeStyle="#22211F"; x.lineWidth=2; x.strokeRect(52,ty,W-104,118);
+  x.beginPath(); x.moveTo(700,ty); x.lineTo(700,ty+118); x.stroke();
+  x.fillStyle="#5E5B55"; x.font=M(18); x.fillText("SEND TO",80,ty+38); x.fillText("DATE",728,ty+38);
+  x.fillStyle="#22211F"; x.font=F(700,28); x.fillText("Instagram @diopresent.official",80,ty+80);
+  if(OFFICE_PHONE){ x.font=F(500,22); x.fillText("TEL "+OFFICE_PHONE,80,ty+108); }
+  const t=new Date(); x.font=M(28); x.fillText(`${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,"0")}.${String(t.getDate()).padStart(2,"0")}`,728,ty+82);
+}
+
+let lastData=null, downloads=null;
+async function build(){
+  const d=data(); lastData=d; $("#sum").textContent=summary(d); await drawCard(d); saveToDb(d);
+}
+$("#copy").addEventListener("click",()=>{
+  const t=$("#sum").textContent;
+  const sel=()=>{ const r=document.createRange(); r.selectNodeContents($("#sum")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $("#copy").textContent="선택됨 · 길게 눌러 복사"; };
+  try{ navigator.clipboard.writeText(t).then(()=>{$("#copy").textContent="복사했습니다";},sel); }catch(e){ sel(); }
+});
+$("#save").addEventListener("click",()=>{
+  $("#card").toBlob(async b=>{ try{ await downloads.save({filename:`양성화신청_${(lastData&&lastData.name)||"카드"}.png`,data:b}); $("#saveHint").textContent="저장했습니다. 이 이미지를 DM으로 보내 주세요."; }
+    catch(e){ $("#saveHint").textContent="저장이 취소됐습니다. 카드를 길게 눌러 저장하거나 '신청 내용 복사'를 이용해 주세요."; } },"image/png");
+});
+if(OFFICE_PHONE){ const pl=$("#phoneLine"); pl.textContent="전화 "+OFFICE_PHONE; pl.hidden=false; }
+
+// capabilities: downloads (save card), db + user (store application, office list)
+let db=null, user=null, myId=null;
+(async()=>{
+  if(!window.claude || !window.claude.use) return;
+  const [dl, d, u] = await Promise.all([claude.use("downloads").catch(()=>null), claude.use("db").catch(()=>null), claude.use("user").catch(()=>null)]);
+  if(dl){ downloads=dl; $("#save").hidden=false; $("#saveHint").textContent="카드를 저장해 DM으로 보내 주세요. 휴대폰에서는 길게 눌러 저장할 수도 있습니다."; }
+  db=d; user=u;
+  if(user){ try{ myId=await user.id(); }catch(e){} }
+  if(db && user && await user.canEdit().catch(()=>false)) startOffice();
+  if(lastData) saveToDb(lastData);
+})();
+async function saveToDb(d){
+  const st=$("#dbStatus");
+  if(!db || !myId){ st.hidden=true; return; }
+  try{
+    await db.doc("applications/"+myId).set({...d, vios:d.vios, createdAt:Date.now()});
+    st.textContent="신청 내용이 사무소에 접수됐습니다. 카드는 사진이 필요할 때 함께 보내 주세요."; st.hidden=false;
+  }catch(e){ st.hidden=true; }
+}
+function startOffice(){
+  $("#office").hidden=false;
+  const t=setTimeout(()=>{ $("#officeEmpty").textContent="접수 목록을 불러오지 못했습니다. 새로고침해 보세요."; },10000);
+  db.collection("applications").orderBy("createdAt","desc").limit(200).onSnapshot(snap=>{
+    clearTimeout(t); const rows=snap.docs||[]; const body=$("#obody"); body.replaceChildren();
+    $("#officeEmpty").hidden=rows.length>0; $("#otable").hidden=rows.length===0;
+    rows.forEach(doc=>{ const a=(typeof doc.data==="function"?doc.data():doc.data)||{}; const tr=document.createElement("tr");
+      const dt=a.createdAt?new Date(a.createdAt):null;
+      const cells=[dt?`${dt.getMonth()+1}.${dt.getDate()}`:"-", `${a.name||"-"}\n${a.phone||""}`, `${a.region||""} ${a.addr||""}`, `${a.use||"-"} ${a.area||"-"}㎡`];
+      cells.forEach(v=>{ const td=document.createElement("td"); td.style.whiteSpace="pre-line"; td.textContent=v; tr.append(td); });
+      const td=document.createElement("td"), p=document.createElement("span"); p.className="pill";
+      const col={ "대상 가능성 높음":["var(--ok-bg)","var(--ok)"],"확인 필요":["var(--warn-bg)","var(--warn)"],"대상 외 가능성":["var(--red-bg)","var(--red)"] }[a.verdict]||["var(--paper)","var(--ink2)"];
+      p.style.background=col[0]; p.style.color=col[1]; p.textContent=a.verdict||"-"; td.append(p); tr.append(td); body.append(tr); });
+  }, ()=>{ clearTimeout(t); $("#officeEmpty").textContent="접수 목록을 볼 권한이 없습니다."; });
+}
+
+// sample state so the first view shows what the tool does
+document.getElementById("use-d").checked=true; document.getElementById("done-y").checked=true;
+document.getElementById("area").value="148"; document.getElementById("vio-1").checked=true;
+renderVerdict(); go(1);
+</script>
