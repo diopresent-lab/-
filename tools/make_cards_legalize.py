@@ -21,13 +21,13 @@ TOTAL = 7
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;background:#0E1A2E;color:#F2F6FC;font-family:'Noto Sans CJK KR',sans-serif;word-break:keep-all;overflow:hidden}
-.root{position:relative;width:1080px;height:1350px;padding:130px 88px 120px;display:flex;flex-direction:column;gap:40px}
+.root{position:relative;width:1080px;height:1350px;padding:175px 88px 170px;display:flex;flex-direction:column;gap:30px}
 .bg{position:absolute;left:0;top:0;z-index:0}
 .root>*:not(.bg){position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;font-size:23px;font-weight:700;letter-spacing:.1em;color:#93A6C2}
 .top .n{color:#5BA8F5}
 .chip{align-self:flex-start;border:2px solid #5BA8F5;color:#5BA8F5;border-radius:999px;padding:8px 24px;font-size:25px;font-weight:700}
-h1{font-size:78px;font-weight:900;line-height:1.18;letter-spacing:-.02em}
+h1{font-size:68px;font-weight:900;line-height:1.18;letter-spacing:-.02em}
 h1 .g,.g{color:#5BA8F5}
 .lead{font-size:33px;color:#BCCAE0;line-height:1.5;font-weight:500}
 .spacer{flex:1}
@@ -35,7 +35,7 @@ h1 .g,.g{color:#5BA8F5}
 .src{font-size:20px;color:#7186A6;line-height:1.4;max-width:640px}
 .logo{font-size:25px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .logo .ar{font-weight:400}.logo .ent{color:#DD743C;font-weight:500}
-.box{border:2px solid #2A3D5C;border-radius:22px;padding:34px 40px;background:#15243D}
+.box{border:2px solid #2A3D5C;border-radius:22px;padding:28px 36px;background:#15243D}
 .box.hl{border-color:#5BA8F5}
 .q{display:flex;flex-direction:column;gap:22px}
 .q div{display:flex;gap:24px;font-size:34px;line-height:1.4;font-weight:500;align-items:flex-start}
@@ -67,7 +67,7 @@ h1 .g,.g{color:#5BA8F5}
 .cta{background:#5BA8F5;color:#0E1A2E;border-radius:24px;padding:38px 48px;display:flex;flex-direction:column;gap:16px}
 .cta h2{font-size:50px;font-weight:900;line-height:1.25}
 .cta p{font-size:28px;font-weight:600;line-height:1.5}
-.contact{display:flex;flex-direction:column;gap:10px;font-size:31px;font-weight:700}
+.contact{display:flex;flex-direction:column;gap:8px;font-size:30px;font-weight:700}
 .contact div{display:flex;gap:22px;align-items:center}
 .contact span{font-size:24px;color:#93A6C2;font-weight:600;flex:0 0 190px;letter-spacing:.06em}
 """
@@ -191,6 +191,8 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1080, "height": 1350})
     for name, html in cards.items():
         pg.set_content(html, wait_until="load")
+        over = pg.evaluate("() => { const r=document.querySelector('.root'); const last=[...r.children].filter(e=>!e.classList.contains('bg')).pop(); return Math.round(last.getBoundingClientRect().bottom); }")
+        if over > 1195: print("WARN bottom", name, over)
         pg.screenshot(path=os.path.join(OUT, f"{name}.png"))
         print("saved", name)
     b.close()
