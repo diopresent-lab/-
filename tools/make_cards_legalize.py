@@ -20,61 +20,61 @@ TOTAL = 7
 
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1350px;background:#1C1B19;color:#F3EEE4;font-family:'Noto Sans CJK KR',sans-serif;word-break:keep-all;overflow:hidden}
+body{width:1080px;height:1350px;background:#0E1A2E;color:#F2F6FC;font-family:'Noto Sans CJK KR',sans-serif;word-break:keep-all;overflow:hidden}
 .root{position:relative;width:1080px;height:1350px;padding:130px 88px 120px;display:flex;flex-direction:column;gap:40px}
 .bg{position:absolute;left:0;top:0;z-index:0}
 .root>*:not(.bg){position:relative;z-index:1}
-.top{display:flex;justify-content:space-between;font-size:23px;font-weight:700;letter-spacing:.1em;color:#9C968A}
-.top .n{color:#C9A45C}
-.chip{align-self:flex-start;border:2px solid #C9A45C;color:#C9A45C;border-radius:999px;padding:8px 24px;font-size:25px;font-weight:700}
+.top{display:flex;justify-content:space-between;font-size:23px;font-weight:700;letter-spacing:.1em;color:#93A6C2}
+.top .n{color:#5BA8F5}
+.chip{align-self:flex-start;border:2px solid #5BA8F5;color:#5BA8F5;border-radius:999px;padding:8px 24px;font-size:25px;font-weight:700}
 h1{font-size:78px;font-weight:900;line-height:1.18;letter-spacing:-.02em}
-h1 .g,.g{color:#C9A45C}
-.lead{font-size:33px;color:#BDB6A8;line-height:1.5;font-weight:500}
+h1 .g,.g{color:#5BA8F5}
+.lead{font-size:33px;color:#BCCAE0;line-height:1.5;font-weight:500}
 .spacer{flex:1}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.src{font-size:20px;color:#7D776C;line-height:1.4;max-width:640px}
+.src{font-size:20px;color:#7186A6;line-height:1.4;max-width:640px}
 .logo{font-size:25px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .logo .ar{font-weight:400}.logo .ent{color:#DD743C;font-weight:500}
-.box{border:2px solid #3A3833;border-radius:22px;padding:34px 40px;background:#232220}
-.box.hl{border-color:#C9A45C}
+.box{border:2px solid #2A3D5C;border-radius:22px;padding:34px 40px;background:#15243D}
+.box.hl{border-color:#5BA8F5}
 .q{display:flex;flex-direction:column;gap:22px}
 .q div{display:flex;gap:24px;font-size:34px;line-height:1.4;font-weight:500;align-items:flex-start}
-.q div b{flex:0 0 46px;height:46px;border:2px solid #C9A45C;border-radius:10px;margin-top:2px;position:relative}
-.q div b:after{content:'';position:absolute;left:12px;top:4px;width:12px;height:24px;border:solid #C9A45C;border-width:0 5px 5px 0;transform:rotate(45deg)}
+.q div b{flex:0 0 46px;height:46px;border:2px solid #5BA8F5;border-radius:10px;margin-top:2px;position:relative}
+.q div b:after{content:'';position:absolute;left:12px;top:4px;width:12px;height:24px;border:solid #5BA8F5;border-width:0 5px 5px 0;transform:rotate(45deg)}
 .grid3{display:flex;flex-direction:column;gap:20px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .row .k{font-size:34px;font-weight:700}
-.row .k small{display:block;font-size:22px;color:#9C968A;font-weight:500;margin-top:6px}
-.row .v{font-size:58px;font-weight:900;color:#C9A45C;white-space:nowrap}
-.row .v span{font-size:30px;font-weight:700;color:#F3EEE4}
-.note{font-size:24px;color:#9C968A;line-height:1.5}
+.row .k small{display:block;font-size:22px;color:#93A6C2;font-weight:500;margin-top:6px}
+.row .v{font-size:58px;font-weight:900;color:#5BA8F5;white-space:nowrap}
+.row .v span{font-size:30px;font-weight:700;color:#F2F6FC}
+.note{font-size:24px;color:#93A6C2;line-height:1.5}
 .steps{display:flex;flex-direction:column;gap:0}
 .st{display:flex;gap:30px}
 .st .c{display:flex;flex-direction:column;align-items:center}
-.st .c i{width:70px;height:70px;border-radius:50%;border:3px solid #C9A45C;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;font-weight:900;color:#C9A45C}
-.st.last .c i{background:#C9A45C;color:#1C1B19}
-.st .c u{flex:1;width:3px;background:#4A463F;min-height:44px}
+.st .c i{width:70px;height:70px;border-radius:50%;border:3px solid #5BA8F5;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;font-weight:900;color:#5BA8F5}
+.st.last .c i{background:#5BA8F5;color:#0E1A2E}
+.st .c u{flex:1;width:3px;background:#34496B;min-height:44px}
 .st .t{padding:8px 0 26px}
 .st .t h3{font-size:38px;font-weight:800}
-.st .t p{font-size:27px;color:#BDB6A8;margin-top:8px;line-height:1.45}
-.big{font-size:150px;font-weight:900;line-height:1;color:#C9A45C;letter-spacing:-.03em}
-.big span{font-size:60px;color:#F3EEE4;margin-left:10px}
+.st .t p{font-size:27px;color:#BCCAE0;margin-top:8px;line-height:1.45}
+.big{font-size:150px;font-weight:900;line-height:1;color:#5BA8F5;letter-spacing:-.03em}
+.big span{font-size:60px;color:#F2F6FC;margin-left:10px}
 .svc{display:flex;flex-direction:column;gap:20px}
-.svc div{display:flex;gap:26px;align-items:baseline;font-size:33px;font-weight:500;line-height:1.4;border-bottom:1px solid #3A3833;padding-bottom:20px}
+.svc div{display:flex;gap:26px;align-items:baseline;font-size:33px;font-weight:500;line-height:1.4;border-bottom:1px solid #2A3D5C;padding-bottom:20px}
 .svc div:last-child{border:0;padding:0}
-.svc em{font-style:normal;color:#C9A45C;font-weight:800;font-size:26px;flex:0 0 52px}
-.svc small{display:block;font-size:23px;color:#9C968A;margin-top:4px}
-.cta{background:#C9A45C;color:#1C1B19;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;gap:16px}
+.svc em{font-style:normal;color:#5BA8F5;font-weight:800;font-size:26px;flex:0 0 52px}
+.svc small{display:block;font-size:23px;color:#93A6C2;margin-top:4px}
+.cta{background:#5BA8F5;color:#0E1A2E;border-radius:24px;padding:38px 48px;display:flex;flex-direction:column;gap:16px}
 .cta h2{font-size:50px;font-weight:900;line-height:1.25}
 .cta p{font-size:28px;font-weight:600;line-height:1.5}
-.contact{display:flex;flex-direction:column;gap:16px;font-size:34px;font-weight:700}
+.contact{display:flex;flex-direction:column;gap:10px;font-size:31px;font-weight:700}
 .contact div{display:flex;gap:22px;align-items:center}
-.contact span{font-size:24px;color:#9C968A;font-weight:600;flex:0 0 190px;letter-spacing:.06em}
+.contact span{font-size:24px;color:#93A6C2;font-weight:600;flex:0 0 190px;letter-spacing:.06em}
 """
 
-LN = 'stroke="#57524A" stroke-width="2" fill="none"'
-GD = 'stroke="#C9A45C" stroke-width="3" fill="none"'
-DS = 'stroke="#C9A45C" stroke-width="3" fill="none" stroke-dasharray="12 10"'
+LN = 'stroke="#4A6286" stroke-width="2" fill="none"'
+GD = 'stroke="#5BA8F5" stroke-width="3" fill="none"'
+DS = 'stroke="#5BA8F5" stroke-width="3" fill="none" stroke-dasharray="12 10"'
 
 
 def house_svg():
@@ -86,7 +86,7 @@ def house_svg():
     s += f'<rect x="780" y="470" width="170" height="140" {DS}/>'
     s += f'<rect x="820" y="510" width="50" height="50" {DS}/>'
     s += f'<polyline points="790,330 930,330 930,420" {DS}/>'
-    s += f'<text x="865" y="660" text-anchor="middle" fill="#C9A45C" font-size="22" font-weight="700" font-family="Noto Sans CJK KR">증축부 · 사용승인 전</text>'
+    s += f'<text x="865" y="660" text-anchor="middle" fill="#5BA8F5" font-size="22" font-weight="700" font-family="Noto Sans CJK KR">증축부 · 사용승인 전</text>'
     s += '</g></svg>'
     return s
 
@@ -143,16 +143,16 @@ cards["04_절차"] = page(4, """
 <div class="st"><div class="c"><i>2</i><u></u></div><div class="t"><h3>지방건축위원회 심의</h3><p>신고받은 날부터 30일 이내 심의</p></div></div>
 <div class="st last"><div class="c"><i>3</i></div><div class="t"><h3>사용승인서 발급</h3><p>심의를 거쳐 사용승인서를 발급받을 수 있습니다</p></div></div>
 </div>
-<div class="box" style="font-size:28px;line-height:1.55;color:#BDB6A8">신고 전에 <span class="g" style="font-weight:700">현황 파악과 도면 준비</span>가 먼저입니다.<br>제출 서류는 지자체별로 다를 수 있습니다.</div>
+<div class="box" style="font-size:28px;line-height:1.55;color:#BCCAE0">신고 전에 <span class="g" style="font-weight:700">현황 파악과 도면 준비</span>가 먼저입니다.<br>제출 서류는 지자체별로 다를 수 있습니다.</div>
 """)
 
 cards["05_기간"] = page(5, """
 <div class="chip">신청 기간</div>
 <h1>기회는<br><span class="g">한시적</span>입니다</h1>
 <div class="box hl" style="display:flex;flex-direction:column;gap:24px">
-<div style="font-size:30px;color:#BDB6A8;font-weight:600">2026년 12월 17일부터</div>
+<div style="font-size:30px;color:#BCCAE0;font-weight:600">2026년 12월 17일부터</div>
 <div class="big">1년 6개월<span></span></div>
-<div style="font-size:30px;color:#BDB6A8;font-weight:600">한시 시행</div>
+<div style="font-size:30px;color:#BCCAE0;font-weight:600">한시 시행</div>
 </div>
 <div class="lead">현황 조사와 도면 준비에는 시간이 걸립니다.<br>마감이 가까워지면 접수가 몰릴 수 있으니<br><span class="g" style="font-weight:700">미리 대상 여부부터 확인</span>하세요.</div>
 """)
