@@ -12,7 +12,7 @@
 4. 절차: 신고 → 30일 이내 지방건축위원회 심의 → 사용승인서 발급
 5. 기간: 2026.12.17부터 1년 6개월 한시
 6. 건축사가 하는 일: 대상 여부 검토 / 현황 조사·실측 / 현황 도면 / 신고 서류·심의 대응
-7. 상담 문의 안내 (CTA)
+7. 무료 상담 안내 (CTA)
 
 ## 캡션 (국문)
 
@@ -30,8 +30,8 @@
 신고에 앞서 우리 집이 대상인지, 어느 부분이 문제인지 정확히 파악하는 것이 먼저입니다.
 디오프레즌트 건축사사무소가 대상 여부 검토부터 현황 조사·도면 작성·신고 서류·심의 대응까지 함께합니다.
 
-주소와 건물 사진만 DM으로 보내 주시면 대상 여부와 진행 방법을 안내해 드립니다.
-📞 상담 문의 010-2871-8216
+주소와 건물 사진만 DM으로 보내 주시면 대상 여부와 진행 방법을 무료로 안내해 드립니다.
+📞 무료 상담 010-2871-8216
 
 ※ 출처: 국토교통부 보도자료(2026.12.1). 세부 기준은 시행령과 지자체 조례에 따라 달라질 수 있습니다.
 
@@ -39,7 +39,7 @@
 
 Korea's Special Act on Specific Buildings takes effect on Dec 17, 2026, for 18 months only.
 Small residential buildings completed by Dec 31, 2023 without permits or occupancy approval can now be legalized.
-DIO PRESENT Architects can help with eligibility review, site survey, drawings, and filing. DM us.
+DIO PRESENT Architects can help with eligibility review, site survey, drawings, and filing. Free consultation — DM us.
 
 ## 해시태그
 
@@ -51,4 +51,4 @@ DIO PRESENT Architects can help with eligibility review, site survey, drawings, 
 - [x] 설계공모 출품작·진행 중 프로젝트 정보 없음
 - [x] 출처 표기 및 "세부 기준은 시행령·조례 확인" 단서 포함
 - [x] 7장 연락처: 전화 010-2871-8216 + 인스타그램 DM
-- [ ] "무료 상담" 여부는 사무소 정책에 맞게 결정 (현재 "사전 검토 상담"으로만 표기)
+- [x] 대상 여부 검토 상담은 무료 (사무소 확인, 2026.12.03)

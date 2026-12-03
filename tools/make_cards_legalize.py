@@ -175,10 +175,10 @@ if EXTRA:
     contact_rows += f'<div><span>CONTACT</span>{EXTRA}</div>'
 
 cards["07_상담문의"] = page(7, f"""
-<div class="chip">상담 문의</div>
+<div class="chip">무료 상담</div>
 <h1>우리 집이<br>대상인지<br><span class="g">먼저 물어보세요</span></h1>
 <div class="cta">
-<h2>양성화 대상 여부<br>사전 검토 상담</h2>
+<h2>양성화 대상 여부<br>무료 상담</h2>
 <p>주소와 건물 사진만 준비해 주시면<br>해당 여부와 진행 방법을 안내해 드립니다.</p>
 </div>
 <div class="spacer"></div>
