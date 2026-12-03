@@ -14,7 +14,7 @@ os.makedirs(OUT, exist_ok=True)
 CHROME = os.environ.get("CHROME_PATH")
 PHONE = os.environ.get("CONTACT_PHONE", "").strip()
 EXTRA = os.environ.get("CONTACT_EXTRA", "").strip()
-HANDLE = "@diopresent.official"
+HANDLE = "@present_architect"
 SRC = "출처: 국토교통부 보도자료(2026.12.1) · 세부 기준은 시행령·지자체 조례 확인"
 TOTAL = 7
 

@@ -43,7 +43,7 @@ DIO PRESENT Architects can help with eligibility review, site survey, drawings, 
 
 ## 해시태그
 
-#디오프레즌트 #diopresent_architects #건축사사무소 #건축설계 #특정건축물 #양성화 #무허가건축물 #위반건축물 #사용승인 #특정건축물정리법 #단독주택 #다가구주택 #다세대주택 #건축사 #architecture
+#디오프레즌트 #present_architect #건축사사무소 #건축설계 #특정건축물 #양성화 #무허가건축물 #위반건축물 #사용승인 #특정건축물정리법 #단독주택 #다가구주택 #다세대주택 #건축사 #architecture
 
 ## 체크리스트 결과
 - [x] 수치는 보도자료 원문 그대로만 사용 (165/330/660/85㎡, 2023.12.31, 30일, 1년 6개월, 12.17)
