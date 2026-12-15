@@ -52,3 +52,22 @@ python -m tools.ig_upload --account diopresent --account aimusic_chart --video r
 ```bash
 python -m pytest -q tests
 ```
+
+## Claude Code 무료 도구 5개 설치 (`tools/setup_claude_tools.sh`)
+
+Claude Code 토큰을 아껴 주는 CodeBurn, Serena, RTK, AnyDoc, Code Mode를 한 번에 설치하고 Claude Code에 연결합니다.
+Node.js 22.15+와 `claude` CLI가 필요하고, uv가 없으면 스크립트가 설치합니다.
+
+```bash
+bash tools/setup_claude_tools.sh   # macOS / Linux / WSL
+```
+
+| 도구 | 하는 일 | Claude Code 연결 |
+|---|---|---|
+| CodeBurn | 토큰·비용이 어디에 쓰였는지 대시보드 | `codeburn` MCP |
+| Serena | 파일 전체 대신 함수·클래스 단위로 코드 탐색 (GPL-3.0) | `serena` MCP |
+| RTK | git·테스트 등 명령 출력을 압축 | `rtk init -g` 훅 |
+| AnyDoc | docx·xlsx·pptx·pdf → 마크다운 | 스킬 |
+| Code Mode | 여러 도구 호출을 코드 한 번으로 묶는 내장 실험 기능 | `~/.claude/settings.json` 의 `env` |
+
+설치 후 Claude Code를 다시 켜야 적용됩니다. 확인: `codeburn`, `rtk gain`, Claude Code 안에서 `/mcp`.
